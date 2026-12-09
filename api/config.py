@@ -22,16 +22,16 @@ class Settings(BaseSettings):
     )
     openai_api_key: SecretStr = Field(
         description=(
-            "API key for a provider that supports the OpenAI Responses API. Task 4 uses it to "
+            "API key for a provider that supports OpenAI Chat Completions. Task 4 uses it to "
             "construct an AsyncOpenAI client; during Tasks 1-3 any non-empty "
             "placeholder works."
         ),
     )
     openai_base_url: str = Field(
-        description="Responses API-compatible v1 endpoint for the selected provider.",
+        description="Chat Completions-compatible endpoint for the selected provider.",
     )
     openai_model: str = Field(
-        description="Provider model ID or deployment name passed to responses.create().",
+        description="Provider model ID or deployment name passed to chat.completions.create().",
     )
 
     model_config = SettingsConfigDict(
